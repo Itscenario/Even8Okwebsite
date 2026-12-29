@@ -45,7 +45,7 @@ export const ABOUT_HIGHLIGHTS = [
 
 export const ACHIEVEMENTS = [
   {
-    value: 200,
+    value: 2000,
     suffix: '+',
     label: 'Events Managed',
     detail: 'Corporate conferences, summits, exhibitions, and brand showcases executed across India.',

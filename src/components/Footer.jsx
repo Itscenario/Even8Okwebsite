@@ -1,4 +1,5 @@
-import { ArrowUpRight, CreditCard, Mail, MapPin, Phone, Share2, User } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Check, CreditCard, Mail, MapPin, Phone, Share2, User } from 'lucide-react';
 import { BRAND, NAV_LINKS, SERVICES } from '../data/even8okData';
 
 function InstagramIcon({ className = 'w-4 h-4' }) {
@@ -11,20 +12,37 @@ function InstagramIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-function YoutubeIcon({ className = 'w-4 h-4' }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
-      <path d="m10 15 5-3-5-3v6Z" />
-    </svg>
-  );
-}
-
 export default function Footer({ onMakePayment, onNavigate }) {
+  const [copied, setCopied] = useState(false);
+
   const handleSectionLink = (e, hash) => {
     if (onNavigate) {
       e.preventDefault();
       onNavigate('/', hash);
+    }
+  };
+
+  const handleShare = async () => {
+    const shareUrl = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `${BRAND.name} — ${BRAND.tagline}`,
+          text: 'Corporate conferences, medical summits, exhibitions & RegOK event tech by EVEN8OK.',
+          url: shareUrl,
+        });
+        return;
+      } catch {
+        // User cancelled or share failed; fall back to clipboard if not AbortError
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable
     }
   };
 
@@ -82,20 +100,25 @@ export default function Footer({ onMakePayment, onNavigate }) {
                 >
                   <InstagramIcon className="w-4 h-4" />
                 </a>
-                <a
-                  href="#contact-us"
-                  aria-label="EVEN8OK YouTube"
-                  className="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:bg-[#009BD6] hover:border-[#009BD6] flex items-center justify-center text-white transition-colors"
+                <button
+                  type="button"
+                  onClick={handleShare}
+                  aria-label="Share EVEN8OK website"
+                  title="Share website"
+                  className="h-10 px-3.5 rounded-full bg-white/5 border border-white/10 hover:bg-[#00528A] hover:border-[#00528A] flex items-center justify-center gap-2 text-white text-xs font-medium transition-colors cursor-pointer"
                 >
-                  <YoutubeIcon className="w-4 h-4" />
-                </a>
-                <a
-                  href="#contact-us"
-                  aria-label="EVEN8OK Social"
-                  className="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:bg-[#00528A] hover:border-[#00528A] flex items-center justify-center text-white transition-colors"
-                >
-                  <Share2 className="w-4 h-4" />
-                </a>
+                  {copied ? (
+                    <>
+                      <Check className="w-4 h-4 text-[#25D366]" />
+                      <span>Link copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Share2 className="w-4 h-4" />
+                      <span>Share</span>
+                    </>
+                  )}
+                </button>
               </div>
             </div>
 

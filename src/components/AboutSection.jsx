@@ -67,15 +67,40 @@ export default function AboutSection({ onPlanEvent }) {
               We Create Experiences.
             </h2>
 
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
-              At EVEN8OK, we specialize in planning, managing, and executing conferences,
-              corporate meetings, exhibitions, award ceremonies, product launches, dealer meets,
-              leadership summits, and business events of every scale. Every successful event begins
-              with a great strategy. Our experienced team handles every detail—from concept
-              development and venue planning to production, technology, logistics, registrations,
-              hospitality, and on-ground execution—allowing you to focus on what matters most:
-              your audience.
-            </p>
+            <div className="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed mb-8">
+              <p>
+                EVEN8OK is a leading experiential marketing and event management company, with a
+                distinguished reputation for delivering impactful, end-to-end event solutions across
+                various sectors in the event industry. With a strong legacy spanning over a decade,
+                we are committed to crafting exceptional experiences that resonate, inspire, and
+                drive results.
+              </p>
+              <p>
+                Rooted in a commitment to excellence, EVEN8OK specializes in streamlining
+                conference management and ensuring seamless event planning for healthcare
+                professionals, scientific communities, university seminars, Product Launches,
+                Corporate Conferences, Live Shows, Fabrication of Stall/Special Setups, and Live
+                Streaming. Our solutions are designed to integrate strategy, creativity, and
+                technology—enabling us to transform ideas into powerful, immersive brand
+                experiences.
+              </p>
+              <p>
+                To date, EVEN8OK has successfully executed over 4,251 projects across diverse
+                industries with 36 projects currently in progress. Our dynamic service portfolio
+                supports both in-person and virtual event formats, meeting the evolving needs of
+                modern organizations.
+              </p>
+              <p>
+                In today&apos;s virtual-first world, we continue to raise industry standards with
+                innovative digital solutions, virtual event production, and data-driven campaigns.
+                Our work empowers brands to connect meaningfully with their target audiences and
+                achieve measurable business outcomes.
+              </p>
+              <p className="font-medium text-[#0F172A]">
+                At EVEN8OK, we believe that while an event may be forgotten, an experience leaves a
+                lasting impression. Our passion lies in creating those unforgettable experiences.
+              </p>
+            </div>
 
             {/* Key Business Highlights */}
             <div className="mb-9">

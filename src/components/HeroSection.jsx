@@ -85,7 +85,7 @@ export default function HeroSection({ onPlanEvent }) {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-white/15 max-w-3xl">
             <div>
               <p className="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums">
-                <AnimatedCounter target={200} suffix="+" duration={1600} />
+                <AnimatedCounter target={2000} suffix="+" duration={1600} />
               </p>
               <p className="text-xs sm:text-sm text-white/65 mt-0.5">Events Managed</p>
             </div>
