@@ -9,18 +9,19 @@ import {
   Users,
 } from 'lucide-react';
 import { Reveal } from './Reveal';
+import RegokPhoneShowcase from './RegokPhoneShowcase';
 
 const TECH_MODULES = [
   {
     id: 'registration',
-    title: 'Event Registration',
+    title: 'Event & Spot Registration (RegOK)',
     icon: ClipboardList,
-    badge: 'Online & Mobile Forms',
+    badge: 'RegOK App • Live Demo',
     summary:
-      'Custom branded registration portals with delegate category tiers, automated confirmation emails, and instant digital pass generation.',
+      'Powered by our RegOK mobile app — run on-spot walk-in registration, QR badge scanning, instant ticket & badge printing, and kit bag distribution from one handheld.',
     metrics: [
-      { label: 'Form Completion', value: '98.4%' },
-      { label: 'Pass Delivery', value: 'Instant' },
+      { label: 'App Suite', value: 'RegOK' },
+      { label: 'Pass & Print', value: 'Instant' },
     ],
   },
   {
@@ -87,74 +88,7 @@ const TECH_MODULES = [
 
 function TechScreenPreview({ activeId }) {
   if (activeId === 'registration') {
-    return (
-      <div className="grid md:grid-cols-5 gap-5 items-stretch">
-        <div className="md:col-span-3 bg-white text-[#0F172A] rounded-2xl p-5 shadow-xl border border-slate-200">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#00528A]">
-                EVEN8OK Registration Portal
-              </p>
-              <h4 className="font-display text-base font-bold">
-                Annual Corporate Summit — Delegate Pass
-              </h4>
-            </div>
-            <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
-              Live Portal
-            </span>
-          </div>
-          <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-              <span className="text-slate-400 block text-[10px]">Full Name</span>
-              <span className="font-semibold text-slate-800">Dr. Arvind Mehta</span>
-            </div>
-            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-              <span className="text-slate-400 block text-[10px]">Delegate Category</span>
-              <span className="font-semibold text-[#00528A]">Keynote Faculty / VIP</span>
-            </div>
-            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-              <span className="text-slate-400 block text-[10px]">Organization</span>
-              <span className="font-semibold text-slate-800">Apex MedTech India</span>
-            </div>
-            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-              <span className="text-slate-400 block text-[10px]">Workshops</span>
-              <span className="font-semibold text-slate-800">Hall A + Gala Dinner</span>
-            </div>
-          </div>
-          <div className="mt-4 flex items-center justify-between bg-[#080A0F] text-white rounded-xl px-4 py-3 text-xs">
-            <span>Auto-Confirm &amp; QR e-Ticket Active</span>
-            <span className="px-3 py-1 rounded-full bg-[#F97316] font-semibold">
-              Pass Issued
-            </span>
-          </div>
-        </div>
-        <div className="md:col-span-2 bg-[#141A24] rounded-2xl p-5 border border-white/10 flex flex-col justify-between">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-[#F97316]">
-              Instant Confirmation
-            </p>
-            <h5 className="font-display text-lg font-bold text-white mt-1">
-              Automated e-Ticket
-            </h5>
-            <p className="text-xs text-white/60 mt-1">
-              Delivered via Email &amp; WhatsApp immediately on registration.
-            </p>
-          </div>
-          <div className="my-4 bg-white rounded-xl p-4 flex items-center gap-3 text-[#0F172A]">
-            <div className="w-16 h-16 rounded-lg bg-slate-900 p-2 flex items-center justify-center shrink-0">
-              <QrCode className="w-11 h-11 text-white" />
-            </div>
-            <div className="text-xs">
-              <p className="font-bold">E8K-2026-0419</p>
-              <p className="text-slate-500">VIP Delegate Pass</p>
-              <span className="inline-block mt-1 text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
-                Verified QR
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
+    return <RegokPhoneShowcase />;
   }
 
   if (activeId === 'qr-checkin') {

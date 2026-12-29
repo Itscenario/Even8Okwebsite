@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, MessageCircle, X } from 'lucide-react';
+import { ArrowUpRight, Mail, MessageCircle, Phone, X } from 'lucide-react';
 import { BRAND } from '../data/even8okData';
 
 export default function WhatsAppButton({ onPlanEvent }) {
@@ -39,6 +39,20 @@ export default function WhatsAppButton({ onPlanEvent }) {
               <MessageCircle className="w-4 h-4" />
               <span>Start Quick Event Enquiry</span>
             </button>
+            <a
+              href={BRAND.phoneHref}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/90 text-xs font-medium transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#25D366]" />
+              <span>Call {BRAND.phone} ({BRAND.contactPerson})</span>
+            </a>
+            <a
+              href={BRAND.emailHref}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 text-xs font-medium transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#F97316]" />
+              <span>{BRAND.email}</span>
+            </a>
             <a
               href={BRAND.instagram}
               target="_blank"

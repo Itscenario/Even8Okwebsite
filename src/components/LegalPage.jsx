@@ -202,6 +202,16 @@ export default function LegalPage({ type = 'privacy', onNavigate, onPlanEvent })
                       <p className="font-display text-lg font-bold text-white">
                         Even8OK ({BRAND.legalName})
                       </p>
+                      <p className="text-sm text-white/85">
+                        Contact Person: {BRAND.contactPerson} &bull;{' '}
+                        <a href={BRAND.phoneHref} className="hover:text-[#F97316] transition-colors">
+                          {BRAND.phone}
+                        </a>{' '}
+                        &bull;{' '}
+                        <a href={BRAND.emailHref} className="hover:text-[#F97316] transition-colors">
+                          {BRAND.email}
+                        </a>
+                      </p>
                       <div className="flex items-start gap-2.5 text-sm text-white/80">
                         <MapPin className="w-4 h-4 text-[#F97316] shrink-0 mt-1" />
                         <span>{BRAND.address}</span>

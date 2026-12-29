@@ -5,9 +5,12 @@ import {
   CheckCircle2,
   ExternalLink,
   Globe,
+  Mail,
   MapPin,
   Navigation,
+  Phone,
   Send,
+  User,
 } from 'lucide-react';
 import { BRAND, EVENT_TYPES } from '../data/even8okData';
 import { Reveal } from './Reveal';
@@ -269,7 +272,30 @@ export default function ContactSection({ selectedEventType, onEventTypeChange })
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 pt-5 border-t border-white/10 text-xs">
+              <div className="space-y-2.5 pt-5 border-t border-white/10 text-xs sm:text-sm">
+                <div className="flex items-center gap-2.5 text-white/90 font-medium">
+                  <User className="w-4 h-4 text-[#F97316] shrink-0" />
+                  <span>{BRAND.contactPerson}</span>
+                </div>
+                <div className="grid sm:grid-cols-2 gap-2.5">
+                  <a
+                    href={BRAND.phoneHref}
+                    className="flex items-center gap-2 text-white/80 hover:text-[#F97316] transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-[#009BD6] shrink-0" />
+                    <span>{BRAND.phone}</span>
+                  </a>
+                  <a
+                    href={BRAND.emailHref}
+                    className="flex items-center gap-2 text-white/80 hover:text-[#F97316] transition-colors truncate"
+                  >
+                    <Mail className="w-4 h-4 text-[#F97316] shrink-0" />
+                    <span className="truncate">{BRAND.email}</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 pt-4 mt-4 border-t border-white/10 text-xs">
                 <div className="flex items-center gap-2 text-white/75">
                   <Building2 className="w-4 h-4 text-[#009BD6] shrink-0" />
                   <span>Sector 75, Noida NCR</span>

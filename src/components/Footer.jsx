@@ -1,4 +1,4 @@
-import { ArrowUpRight, CreditCard, MapPin, Share2 } from 'lucide-react';
+import { ArrowUpRight, CreditCard, Mail, MapPin, Phone, Share2, User } from 'lucide-react';
 import { BRAND, NAV_LINKS, SERVICES } from '../data/even8okData';
 
 function InstagramIcon({ className = 'w-4 h-4' }) {
@@ -145,6 +145,24 @@ export default function Footer({ onMakePayment, onNavigate }) {
                 Contact Information
               </h4>
               <div className="space-y-4 text-sm text-white/75">
+                <div className="flex items-center gap-3 text-white font-medium">
+                  <User className="w-4 h-4 text-[#F97316] shrink-0" />
+                  <span>{BRAND.contactPerson}</span>
+                </div>
+                <a
+                  href={BRAND.phoneHref}
+                  className="flex items-center gap-3 hover:text-[#F97316] transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-[#009BD6] shrink-0" />
+                  <span>{BRAND.phone}</span>
+                </a>
+                <a
+                  href={BRAND.emailHref}
+                  className="flex items-center gap-3 hover:text-[#F97316] transition-colors break-all"
+                >
+                  <Mail className="w-4 h-4 text-[#F97316] shrink-0" />
+                  <span>{BRAND.email}</span>
+                </a>
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-[#F97316] shrink-0 mt-1" />
                   <p className="leading-relaxed">{BRAND.address}</p>

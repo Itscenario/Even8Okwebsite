@@ -72,6 +72,65 @@
   background-size: 56px 56px;
 }
 
+/* Modal pop-in animation */
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* RegOK phone video animations */
+@keyframes regokScanLine {
+  0%,
+  100% {
+    top: 14%;
+  }
+  50% {
+    top: 82%;
+  }
+}
+
+@keyframes regokPrintSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes regokProgress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-regok-scan {
+  animation: regokScanLine 1.8s ease-in-out infinite;
+}
+
+.animate-regok-print {
+  animation: regokPrintSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-regok-progress {
+  animation: regokProgress 3.6s linear forwards;
+}
+
 /* Custom sleek scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
